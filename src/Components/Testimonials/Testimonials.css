@@ -1,0 +1,271 @@
+.testimonials {
+    margin: 100px auto;
+    padding: 0 80px;
+    position: relative;
+    min-height: 450px;
+}
+
+.testimonials.dark-mode {
+    color: var(--dark-text);
+}
+
+.next-btn,
+.next-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 15px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    cursor: pointer;
+    background: var(--gradient-mixed);
+    border: 3px solid rgba(255, 255, 255, 0.4);
+    box-shadow: var(--shadow-colored);
+    z-index: 10;
+    transition: all var(--transition-bounce);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.next-btn {
+    right: 0;
+}
+
+.next-btn:hover,
+.next-btn:hover {
+    background: var(--gradient-accent);
+    transform: translateY(-50%) scale(1.15);
+    box-shadow: var(--shadow-colored-lg);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.testimonials.dark-mode .next-btn,
+.testimonials.dark-mode .next-btn {
+    background: linear-gradient(135deg, var(--secondary), var(--accent));
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.slider {
+    overflow: hidden;
+    position: relative;
+    min-height: 300px;
+}
+
+.slide-wrapper {
+    width: 100%;
+}
+
+.slide {
+    background: var(--glass-bg-light);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    padding: 60px;
+    border-radius: var(--radius-2xl);
+    color: var(--text);
+    line-height: 1.9;
+    box-shadow: var(--shadow-xl);
+    border: 2px solid var(--glass-border);
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.slide::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-mixed);
+    opacity: 0.8;
+}
+
+.testimonials.dark-mode .slide {
+    background: rgba(15, 23, 42, 0.8);
+    color: var(--dark-text);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.slide img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    margin-right: 25px;
+    border: 5px solid var(--primary);
+    object-fit: cover;
+    box-shadow: var(--shadow-lg);
+    transition: all var(--transition-base);
+    filter: brightness(1.05);
+}
+
+.slide:hover img {
+    transform: scale(1.05);
+    border-color: var(--secondary);
+    box-shadow: var(--shadow-xl);
+}
+
+.testimonials.dark-mode .slide img {
+    border-color: var(--secondary);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+.user-info h3 {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+}
+
+.testimonials.dark-mode .user-info h3 {
+    color: var(--secondary);
+}
+
+.user-info span {
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+.testimonials.dark-mode .user-info span {
+    color: var(--dark-text-light);
+}
+
+.slide p {
+    font-size: 16px;
+    color: var(--text);
+    line-height: 1.8;
+}
+
+.testimonials.dark-mode .slide p {
+    color: var(--dark-text-light);
+}
+
+.testimonial-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    background: rgba(37, 99, 235, 0.3);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    padding: 0;
+}
+
+.indicator:hover {
+    background: rgba(37, 99, 235, 0.5);
+    transform: scale(1.2);
+}
+
+.indicator.active {
+    background: var(--primary);
+    width: 36px;
+    border-radius: var(--radius-full);
+    border-color: var(--primary);
+    box-shadow: 0 0 12px rgba(37, 99, 235, 0.5);
+}
+
+.testimonials.dark-mode .indicator {
+    background: rgba(22, 163, 74, 0.3);
+}
+
+.testimonials.dark-mode .indicator.active {
+    background: var(--secondary);
+}
+
+/* Media Queries */
+@media (max-width: 1000px) {
+    .testimonials {
+        padding: 0 60px;
+    }
+}
+
+@media (max-width: 800px) {
+    .testimonials {
+        padding: 0 50px;
+    }
+    
+    .next-btn,
+    .next-btn {
+        padding: 12px;
+        width: 45px;
+        height: 45px;
+    }
+    
+    .slide {
+        padding: 30px;
+    }
+    
+    .slide img {
+        width: 60px;
+        height: 60px;
+        border-width: 3px;
+    }
+    
+    .user-info h3 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .testimonials {
+        padding: 0 20px;
+    }
+    
+    .next-btn,
+    .next-btn {
+        width: 40px;
+        height: 40px;
+        padding: 10px;
+    }
+    
+    .slide {
+        padding: 25px 20px;
+    }
+    
+    .user-info {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 20px;
+    }
+    
+    .slide img {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 10px;
+        margin-right: 0;
+    }
+    
+    .user-info h3 {
+        font-size: 18px;
+    }
+    
+    .slide p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    
+    .testimonial-indicators {
+        margin-top: 20px;
+    }
+}
